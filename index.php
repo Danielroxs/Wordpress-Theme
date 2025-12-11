@@ -2,188 +2,152 @@
 
     <main class="main contenedor">
       <section class="noticias-principales">
-      <?php 
-        $noticia_principal = new WP_Query(array(
-          'tag' => 'noticia-principal',
-          'post_per_page' => 1
-        ));
+        <?php 
+          $noticia_principal = new WP_Query(array(
+            'tag' => 'noticia-principal',
+            'post_per_page' => 1
+          ));
 
-        if($noticia_principal->have_posts()) : while($noticia_principal->have_posts()) : $noticia_principal->the_post();
-      ?>  
+          if($noticia_principal->have_posts()) : while($noticia_principal->have_posts()) : $noticia_principal->the_post();
+        ?>  
 
-        <a href="single.html" class="principal">
-          <div class="thumb">
-             <img src="<?php echo get_the_post_thumbnail_url(); ?>" alt="<?php the_title_attribute(); ?>">
-          </div>
-          <div class="info">
-            <h4 class="titulo">
-              <?php the_title(); ?>
-            </h4>
-            <div class="meta">
-              <p class="categoria">
+          <a href="<?php the_permalink(); ?>" class="principal">
+            <div class="thumb">
+              <img src="<?php echo get_the_post_thumbnail_url(); ?>" alt="<?php the_title_attribute(); ?>" />
+            </div>
+            <div class="info">
+              <h4 class="titulo">
+                <?php the_title(); ?>
+              </h4>
+              <div class="meta">
+                <p class="categoria">
+                  <?php 
+                      $categorias = get_the_category();
+                      echo $categorias[0]->name;
+                  ?>
+                </p>
+                <span class="fecha">
+                  <?php 
+                      the_date();
+                  ?>
+                </span>
+              </div>
+              <div class="extracto">
                 <?php 
-                    $categorias = get_the_category();
-                    echo $categorias[0]->name;
+                    the_excerpt();
                 ?>
-              </p>
-              <span class="fecha">
-                <?php 
-                    the_date();
-                ?>
-              </span>
+              </div>
             </div>
-            <div class="extracto">
-              <?php 
-                  the_excerpt();
-              ?>
-            </div>
+          </a>
+
+          <?php endwhile; else: ?>
+            <h3>No hay articulos por mostrar</h3>
+
+          <?php endif; wp_reset_postdata(); ?>  
+
+
+          <!-- NOTICIAS DESTACADAS -->
+
+          <div class="noticias-destacadas">
+            <?php 
+                $noticias_destacadas = new WP_Query(array(
+                  'tag' => 'noticias-destacadas',
+                  'post_per_page' => 4
+                ));
+
+                if($noticias_destacadas->have_posts()) : while($noticias_destacadas->have_posts()) : $noticias_destacadas->the_post();
+              ?>  
+
+                <a href="<?php the_permalink(); ?>" class="card">
+                <div class="thumb">
+                  <?php the_post_thumbnail('medium'); ?>
+                </div>
+                <div class="info">
+                  <h4 class="titulo">
+                    <?php the_title() ?>
+                  </h4>
+                  <div class="meta">
+                    <p class="categoria">
+                      <?php 
+                        $categorias = get_the_category();
+                        echo $categorias[0]->name;
+                      ?>
+                    </p>
+                    <span class="fecha"><?php echo get_the_date() ?></span>
+                  </div>
+                </div>
+              </a>
+
+              <?php endwhile; else: ?>
+                <h3>No hay articulos por mostrar</h3>
+              <?php endif; wp_reset_postdata(); ?> 
+              
+              
           </div>
-        </a>
-
-        <?php endwhile; else: ?>
-          <h3>No hay articulos por mostrar</h3>
-
-        <?php endif; wp_reset_postdata(); ?>  
-
-        <div class="noticias-destacadas">
-          <a href="single.html" class="card">
-            <div class="thumb">
-              <img src="./assets/img/1.png" alt="" />
-            </div>
-            <div class="info">
-              <h4 class="titulo">
-                Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                Consequuntur, praesentium?
-              </h4>
-              <div class="meta">
-                <p class="categoria">Actualidad</p>
-                <span class="fecha">1 de Enero 2026</span>
-              </div>
-            </div>
-          </a>
-          <a href="single.html" class="card">
-            <div class="thumb">
-              <img src="./assets/img/2.png" alt="" />
-            </div>
-            <div class="info">
-              <h4 class="titulo">
-                Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                Consequuntur, praesentium?
-              </h4>
-              <div class="meta">
-                <p class="categoria">Actualidad</p>
-                <span class="fecha">1 de Enero 2026</span>
-              </div>
-            </div>
-          </a>
-          <a href="single.html" class="card">
-            <div class="thumb">
-              <img src="./assets/img/3.png" alt="" />
-            </div>
-            <div class="info">
-              <h4 class="titulo">
-                Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                Consequuntur, praesentium?
-              </h4>
-              <div class="meta">
-                <p class="categoria">Actualidad</p>
-                <span class="fecha">1 de Enero 2026</span>
-              </div>
-            </div>
-          </a>
-          <a href="single.html" class="card">
-            <div class="thumb">
-              <img src="./assets/img/4.png" alt="" />
-            </div>
-            <div class="info">
-              <h4 class="titulo">
-                Lorem ipsum dolor sit amet consectetur adipisicing elit.
-                Consequuntur, praesentium?
-              </h4>
-              <div class="meta">
-                <p class="categoria">Actualidad</p>
-                <span class="fecha">1 de Enero 2026</span>
-              </div>
-            </div>
-          </a>
-        </div>
       </section>
 
       <div class="grid">
         <section class="noticias">
           <h3 class="titulo-seccion">Ultimas noticias</h3>
-          <a href="single.html" class="card">
-            <div class="thumb">
-              <img src="./assets/img/5.png" alt="desktop" />
-            </div>
-            <div class="info">
-              <h4 class="titulo">
-                Space X lanca satelite comercial desde Falcon Heavy
-              </h4>
-              <div class="meta">
-                <p class="categoria">Actualidad</p>
-                <span class="fecha">1 de Enero 2026</span>
-              </div>
-              <p class="extracto">
-                Lorem ipsum, dolor sit amet consectetur adipisicing elit.
-                Reprehenderit, illum?
-              </p>
-            </div>
-          </a>
-          <a href="single.html" class="card">
-            <div class="thumb">
-              <img src="./assets/img/6.png" alt="desktop" />
-            </div>
-            <div class="info">
-              <h4 class="titulo">
-                Space X lanca satelite comercial desde Falcon Heavy
-              </h4>
-              <div class="meta">
-                <p class="categoria">Actualidad</p>
-                <span class="fecha">1 de Enero 2026</span>
-              </div>
-              <p class="extracto">
-                Lorem ipsum, dolor sit amet consectetur adipisicing elit.
-                Reprehenderit, illum?
-              </p>
-            </div>
-          </a>
-          <a href="single.html" class="card">
-            <div class="thumb">
-              <img src="./assets/img/7.png" alt="desktop" />
-            </div>
-            <div class="info">
-              <h4 class="titulo">
-                Space X lanca satelite comercial desde Falcon Heavy
-              </h4>
-              <div class="meta">
-                <p class="categoria">Actualidad</p>
-                <span class="fecha">1 de Enero 2026</span>
-              </div>
-              <p class="extracto">
-                Lorem ipsum, dolor sit amet consectetur adipisicing elit.
-                Reprehenderit, illum?
-              </p>
-            </div>
-          </a>
-          <a href="single.html" class="card">
-            <div class="thumb">
-              <img src="./assets/img/8.png" alt="desktop" />
-            </div>
-            <div class="info">
-              <h4 class="titulo">
-                Space X lanca satelite comercial desde Falcon Heavy
-              </h4>
-              <div class="meta">
-                <p class="categoria">Actualidad</p>
-                <span class="fecha">1 de Enero 2026</span>
-              </div>
-              <p class="extracto">
-                Lorem ipsum, dolor sit amet consectetur adipisicing elit.
-                Reprehenderit, illum?
-              </p>
-            </div>
-          </a>
+
+          <?php 
+              $noticias_destacadas_tag_info = get_term_by('slug', 'noticias-destacadas', 'post_tag');
+              $noticia_principal_tag_info = get_term_by('slug', 'noticia-principal', 'post_tag');
+              
+              $noticias_destacadas_id = ($noticias_destacadas_tag_info ? $noticias_destacadas_tag_info->term_id : null);
+              $noticia_principal_id = ($noticia_principal_tag_info ? $noticia_principal_tag_info->term_id : null);
+              
+              $ultimas_noticias = new WP_Query(array(
+                'tag__not_in' => array($noticia_principal_id, $noticias_destacadas_id),
+                'post_per_page' => 4
+              ));
+
+              if($ultimas_noticias->have_posts()) : while($ultimas_noticias->have_posts()) : $ultimas_noticias->the_post();
+            ?>  
+
+              <a href="<?php the_permalink(); ?>" class="card">
+                <div class="thumb">
+                    <?php the_post_thumbnail('medium'); ?>
+                </div>
+                <div class="info">
+                    <h4 class="titulo">
+                      <?php the_title(); ?>
+                    </h4>
+                    <div class="meta">
+                      <p class="categoria">
+                        <?php 
+                          $categorias = get_the_category();
+                          $cuenta = 0;
+                            if(!empty($categorias)) {
+                              foreach($categorias as $categoria){
+                                echo esc_html($categoria->name);
+                                $cuenta++;
+                                
+                                if($cuenta < count($categorias)) {
+                                  echo ' - ';
+                                }
+                              }
+                        }
+                      ?>
+                      </p>
+                      <span class="fecha">
+                        <?php 
+                      echo get_the_date();
+                  ?>
+                      </span>
+                    </div>
+                    <p class="extracto">
+                      <?php 
+                    the_excerpt();
+                ?>
+                    </p>
+                </div>
+              </a>
+
+            <?php endwhile; else: ?>
+              <h3>No hay articulos por mostrar</h3>
+            <?php endif; wp_reset_postdata(); ?> 
+          
           <div class="paginacion">
             <a href="#" class="boton desactivado">Anterior</a>
             <a href="#" class="boton">Siguiente</a>
