@@ -69,11 +69,8 @@
                 </a>
               </div>
             </div>
-            <div class="publicidad">
-              <a href="#" class="anuncio">
-                <img src="./assets/img/ad.png" alt="auto" />
-                <p href="#">Publicidad</p>
-              </a>
-            </div>
+            
+            <?php dynamic_sidebar('sidebar') ?>
+
           </div>
         </aside>

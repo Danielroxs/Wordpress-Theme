@@ -352,6 +352,9 @@ img {
     grid-template-columns: 70% 1fr;
     gap: 20px;
     margin-bottom: 20px;
+    &.single-col {
+      grid-template-columns: 1fr;
+    }
 
     .noticias {
       display: flex;
@@ -592,5 +595,19 @@ img {
         text-align: center;
       }
     }
+  }
+}
+
+/* -------- 404 --------- */
+.pagina-404 {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  .titulo {
+    font-size: 40px;
+  }
+  .subtitulo {
+    font-size: 20px;
   }
 }

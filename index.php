@@ -1,6 +1,10 @@
 <?php get_header() ?>
 
     <main class="main contenedor">
+      <?php 
+        $paged = (get_query_var('paged') ? get_query_var('paged') : 1);
+        if($paged === 1) :
+      ?>
       <section class="noticias-principales">
         <?php 
           $noticia_principal = new WP_Query(array(
@@ -86,6 +90,8 @@
           </div>
       </section>
 
+      <?php endif; ?>
+
       <div class="grid">
         <section class="noticias">
           <h3 class="titulo-seccion">Ultimas noticias</h3>
@@ -99,7 +105,8 @@
               
               $ultimas_noticias = new WP_Query(array(
                 'tag__not_in' => array($noticia_principal_id, $noticias_destacadas_id),
-                'post_per_page' => 4
+                'posts_per_page' => 4,
+                'paged' => $paged
               ));
 
               if($ultimas_noticias->have_posts()) : while($ultimas_noticias->have_posts()) : $ultimas_noticias->the_post();
@@ -148,16 +155,28 @@
               <h3>No hay articulos por mostrar</h3>
             <?php endif; wp_reset_postdata(); ?> 
           
-          <div class="paginacion">
-            <a href="#" class="boton desactivado">Anterior</a>
-            <a href="#" class="boton">Siguiente</a>
+          <div class="paginacion">            
+            <?php if(get_previous_posts_link(null, $ultimas_noticias->max_num_pages)) : ?>
+                <a href="<?php echo get_previous_posts_page_link(null, $ultimas_noticias->max_num_pages) ?>" class="boton">Anterior</a>
+            <?php else: ?>
+                  <button class="boton desactivado">Anterior</button>
+            <?php endif; ?>
+
+            <?php if(get_next_posts_link(null, $ultimas_noticias->max_num_pages)) : ?>
+                <a href="<?php echo get_next_posts_page_link(null, $ultimas_noticias->max_num_pages) ?>" class="boton">Siguiente</a>
+            <?php else: ?>
+                  <button class="boton desactivado">Siguiente</button>
+            <?php endif; ?>
           </div>
-          <div class="anuncios">
+
+          <?php dynamic_sidebar('after-posts'); ?>
+
+          <!-- <div class="anuncios">
             <a href="#" class="anuncio">
               <img src="./assets/img/banner.png" alt="anuncio" />
               <p class="leyenda">Publicidad</p>
             </a>
-          </div>
+          </div> -->
         </section>
         <?php get_sidebar() ?>
       </div>

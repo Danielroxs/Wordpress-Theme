@@ -12,7 +12,21 @@
     />
     <link rel="stylesheet" href="<?php echo get_theme_file_uri('css/normalize.css') ?>" />
     <link rel="stylesheet" href="<?php echo get_theme_file_uri('css/estilos.css') ?>" />
-    <title><?php echo get_bloginfo('name') ?></title>
+    <?php if(is_single() || is_page()) { ?>
+        <link rel="stylesheet" href="<?php echo get_theme_file_uri('css/single.css') ?>" />
+    <?php } ?>
+    <title>
+
+      <?php if(is_home()){
+        echo get_bloginfo('name');
+      } else if(is_single()) {
+        echo the_title();
+      } else {
+        echo get_bloginfo('name');
+      }
+      ?>
+
+    </title>
     <?php wp_head() ?>
   </head>
   <body>
